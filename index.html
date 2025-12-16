@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story Point Alignment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: hsl(216, 53%, 97%);
+            color: hsl(222, 100%, 12%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            max-width: 1200px;
+            width: 100%;
+            padding: 3rem;
+        }
+
+        h1 {
+            color: hsl(216, 53%, 35%);
+            font-size: 2.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: hsl(216, 12%, 46%);
+            font-size: 1.125rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .scale-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .scale-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .point-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 500;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .point-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .point-1 {
+            background: hsl(89, 66%, 62%);
+        }
+
+        .point-2 {
+            background: hsl(89, 66%, 52%);
+        }
+
+        .point-3 {
+            background: hsl(216, 53%, 65%);
+        }
+
+        .point-5 {
+            background: hsl(216, 53%, 52%);
+        }
+
+        .point-8 {
+            background: hsl(216, 53%, 42%);
+        }
+
+        .days-label {
+            font-size: 1rem;
+            color: hsl(216, 12%, 46%);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .importance-box {
+            background: hsl(216, 53%, 95%);
+            border-left: 4px solid hsl(216, 53%, 42%);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .importance-box h2 {
+            color: hsl(216, 53%, 35%);
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .importance-box ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .importance-box li {
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .importance-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: hsl(89, 66%, 35%);
+            font-weight: bold;
+        }
+
+        .sprint-info {
+            background: hsl(216, 53%, 97%);
+            border-left: 4px solid hsl(216, 53%, 65%);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: left;
+            font-size: 1rem;
+            color: hsl(216, 12%, 46%);
+            line-height: 1.8;
+        }
+
+        .sprint-info strong {
+            color: hsl(216, 53%, 35%);
+            font-weight: 500;
+        }
+
+        @media (max-width: 1024px) {
+            .scale-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .slide {
+                padding: 2rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .scale-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .point-circle {
+                width: 100px;
+                height: 100px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide">
+        <h1>Story Point Alignment Across Teams</h1>
+        <p class="subtitle">Consistent estimation enables predictable delivery and effective cross-team collaboration</p>
+
+        <div class="scale-container">
+            <div class="scale-item">
+                <div class="point-circle point-1">
+                    <div>1</div>
+                </div>
+                <div class="days-label">~1 day</div>
+            </div>
+
+            <div class="scale-item">
+                <div class="point-circle point-2">
+                    <div>2</div>
+                </div>
+                <div class="days-label">~2-3 days</div>
+            </div>
+
+            <div class="scale-item">
+                <div class="point-circle point-3">
+                    <div>3</div>
+                </div>
+                <div class="days-label">~4 days</div>
+            </div>
+
+            <div class="scale-item">
+                <div class="point-circle point-5">
+                    <div>5</div>
+                </div>
+                <div class="days-label">~6-7 days</div>
+            </div>
+
+            <div class="scale-item">
+                <div class="point-circle point-8">
+                    <div>8</div>
+                </div>
+                <div class="days-label">~10 days</div>
+            </div>
+        </div>
+
+        <div class="importance-box">
+            <h2>Why Alignment Matters</h2>
+            <ul>
+                <li><strong>Shared understanding:</strong> Teams interpret complexity and effort consistently</li>
+                <li><strong>Accurate planning:</strong> Leadership can forecast timelines across the entire product</li>
+                <li><strong>Resource balancing:</strong> Identify bottlenecks and distribute work equitably</li>
+                <li><strong>Dependencies:</strong> Coordinate related work when multiple teams contribute to features</li>
+                <li><strong>Velocity comparison:</strong> Track and compare team performance meaningfully</li>
+            </ul>
+        </div>
+
+        <div class="sprint-info">
+            <strong>Sprint Duration:</strong> 2 weeks (10 days) | <strong>Maximum Story Size:</strong> 8 points (items >8 should be broken down)
+        </div>
+    </div>
+</body>
+
+</html>
